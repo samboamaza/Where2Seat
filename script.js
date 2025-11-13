@@ -98,27 +98,39 @@ async function loadGuestsData() {
 
 // DOM Elements
 const lastNameInput = document.getElementById("lastNameInput");
-const searchBtn = document.getElementById("searchBtn");
+const searchLastNameBtn = document.getElementById("searchLastNameBtn");
+const step1Container = document.getElementById("step1-container");
+const step2Container = document.getElementById("step2-container");
+const firstNamesList = document.getElementById("firstNamesList");
+const backBtn = document.getElementById("backBtn");
 const resultDiv = document.getElementById("result");
 const resultContent = document.getElementById("resultContent");
 const errorDiv = document.getElementById("error");
 const resetBtn = document.getElementById("resetBtn");
 
+// State management
+let currentMatchedGuests = [];
+
 // Event Listeners
-searchBtn.addEventListener("click", searchGuest);
+searchLastNameBtn.addEventListener("click", searchByLastName);
 resetBtn.addEventListener("click", resetSearch);
+backBtn.addEventListener("click", goBackToLastNameSearch);
 lastNameInput.addEventListener("keypress", (e) => {
     if (e.key === "Enter") {
-        searchGuest();
+        searchByLastName();
     }
 });
 
-function searchGuest() {
+/**
+ * Step 1: Search for guests by last name
+ */
+function searchByLastName() {
     const lastName = lastNameInput.value.trim();
 
     // Clear previous messages
     errorDiv.style.display = "none";
     resultDiv.style.display = "none";
+    step2Container.style.display = "none";
 
     if (!lastName) {
         showError("Please enter a last name");
@@ -126,21 +138,74 @@ function searchGuest() {
     }
 
     // Search for matching guests (case-insensitive)
-    const matchedGuests = guests.filter((guest) =>
+    currentMatchedGuests = guests.filter((guest) =>
         guest.lastName.toLowerCase() === lastName.toLowerCase()
     );
 
-    if (matchedGuests.length === 0) {
+    if (currentMatchedGuests.length === 0) {
         showError(`No guests found with the last name "${lastName}". Please check the spelling and try again.`);
-    } else if (matchedGuests.length === 1) {
-        // Single match
-        displayResult(matchedGuests[0]);
+    } else if (currentMatchedGuests.length === 1) {
+        // Single match - show result directly
+        displayResult(currentMatchedGuests[0]);
     } else {
-        // Multiple matches
-        displayMultipleResults(matchedGuests);
+        // Multiple matches - prompt for first name
+        showFirstNameSelection();
     }
 }
 
+/**
+ * Step 2: Show list of first names for selected last name
+ */
+function showFirstNameSelection() {
+    let html = '<div style="margin-bottom: 12px;">Found multiple guests with this last name. Select your first name:</div>';
+    
+    currentMatchedGuests.forEach((guest, index) => {
+        html += `
+            <button class="first-name-btn" data-index="${index}">
+                ${guest.firstName}
+            </button>
+        `;
+    });
+    
+    firstNamesList.innerHTML = html;
+    
+    // Add event listeners to each first name button
+    document.querySelectorAll(".first-name-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+            const index = parseInt(e.target.dataset.index);
+            selectFirstName(index);
+        });
+    });
+    
+    step1Container.style.display = "none";
+    step2Container.style.display = "block";
+}
+
+/**
+ * Step 3: Handle first name selection and display result
+ */
+function selectFirstName(index) {
+    const guest = currentMatchedGuests[index];
+    step2Container.style.display = "none";
+    displayResult(guest);
+}
+
+/**
+ * Go back to last name search
+ */
+function goBackToLastNameSearch() {
+    lastNameInput.value = "";
+    step1Container.style.display = "block";
+    step2Container.style.display = "none";
+    resultDiv.style.display = "none";
+    errorDiv.style.display = "none";
+    currentMatchedGuests = [];
+    lastNameInput.focus();
+}
+
+/**
+ * Display the final result with table assignment
+ */
 function displayResult(guest) {
     resultContent.innerHTML = `
         <div class="guest-info">
@@ -152,33 +217,28 @@ function displayResult(guest) {
             <div class="info-value table-number">${guest.table}</div>
         </div>
     `;
+    step1Container.style.display = "none";
+    step2Container.style.display = "none";
     resultDiv.style.display = "block";
 }
 
-function displayMultipleResults(matchedGuests) {
-    let html = '<div style="margin-bottom: 12px;"><strong>Found multiple guests with this last name:</strong></div>';
-    
-    matchedGuests.forEach((guest) => {
-        html += `
-            <div class="guest-info" style="margin-bottom: 12px; padding: 12px; background: white; border-radius: 6px;">
-                <div class="info-label">${guest.firstName} ${guest.lastName}</div>
-                <div class="info-value" style="font-size: 20px; color: #667eea;">Table ${guest.table}</div>
-            </div>
-        `;
-    });
-    
-    resultContent.innerHTML = html;
-    resultDiv.style.display = "block";
-}
-
+/**
+ * Display error message
+ */
 function showError(message) {
     errorDiv.textContent = message;
     errorDiv.style.display = "block";
 }
 
+/**
+ * Reset the entire search process
+ */
 function resetSearch() {
     lastNameInput.value = "";
     resultDiv.style.display = "none";
     errorDiv.style.display = "none";
+    step1Container.style.display = "block";
+    step2Container.style.display = "none";
+    currentMatchedGuests = [];
     lastNameInput.focus();
 }

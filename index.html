@@ -12,14 +12,25 @@
     <div class="container">
         <div class="card">
             <h1>🎉 Find Your Table</h1>
-            <p class="subtitle">Enter your last name to find your table assignment</p>
 
-            <div class="search-container">
-                <input type="text" id="lastNameInput" class="search-input" placeholder="Enter your last name..."
-                    autocomplete="off">
-                <button id="searchBtn" class="search-btn">Search</button>
+            <!-- Step 1: Last Name Search -->
+            <div id="step1-container">
+                <p class="subtitle">Enter your last name</p>
+                <div class="search-container">
+                    <input type="text" id="lastNameInput" class="search-input" placeholder="Enter your last name..."
+                        autocomplete="off">
+                    <button id="searchLastNameBtn" class="search-btn">Search</button>
+                </div>
             </div>
 
+            <!-- Step 2: First Name Selection -->
+            <div id="step2-container" style="display: none;">
+                <p class="subtitle">Select your first name</p>
+                <div id="firstNamesList" class="names-list"></div>
+                <button id="backBtn" class="back-btn">Back</button>
+            </div>
+
+            <!-- Final Result -->
             <div id="result" class="result-container" style="display: none;">
                 <div id="resultContent"></div>
                 <button id="resetBtn" class="reset-btn">Search Again</button>
@@ -27,7 +38,10 @@
 
             <div id="error" class="error-message" style="display: none;"></div>
         </div>
+    <p><a href="landing.html" class="button">Return to Welcome Page</a></p>
+
     </div>
+    
 
     <script src="script.js"></script>
 </body>
