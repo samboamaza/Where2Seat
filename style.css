@@ -6,7 +6,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: url('celebrant_2.jpeg') no-repeat center center fixed;
+    background-size: cover;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -155,6 +156,41 @@ h1 {
 .reset-btn:hover {
     background: #e0e0e0;
     border-color: #999;
+}
+
+.background-image {
+    text-align: center;
+    color: white;
+    background: rgba(255, 255, 255, 0.5); /* Adding a transparent background */
+}
+
+.button {
+    background-color: #764ba2;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    margin-top: 20px;
+    display: inline-block;
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Adjusts space between images */
+}
+
+.smaller-image {
+    max-width: 40%;
+    height: auto;
+}
+
+.celebrant-image {
+    max-width: 100%;
+    height: auto;
 }
 
 @media (max-width: 480px) {
