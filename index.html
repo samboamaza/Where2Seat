@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party Table Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎉 Find Your Table</h1>
+            <p class="subtitle">Enter your last name to find your table assignment</p>
+
+            <div class="search-container">
+                <input type="text" id="lastNameInput" class="search-input" placeholder="Enter your last name..."
+                    autocomplete="off">
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+
+            <div id="result" class="result-container" style="display: none;">
+                <div id="resultContent"></div>
+                <button id="resetBtn" class="reset-btn">Search Again</button>
+            </div>
+
+            <div id="error" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
